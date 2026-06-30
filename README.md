@@ -17,7 +17,6 @@ Con una interfaz moderna e intuitiva construida en **JavaFX**, te permite centra
 ## 📸 Capturas de Pantalla
 
 ### Interfaz Principal
-Añade la vista principal del gestor con las tarjetas de scripts dinámicas y el control de estados.
 <img width="1232" height="809" alt="Captura de pantalla_20260630_014656" src="https://github.com/user-attachments/assets/1ebde279-17a9-45c0-ab6c-6b340960bca4" />
 
 

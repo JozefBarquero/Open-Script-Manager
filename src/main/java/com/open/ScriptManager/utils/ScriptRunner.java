@@ -19,15 +19,12 @@ public class ScriptRunner {
 
                 String comando = script.getComando().trim();
 
-                // Si es un .py y el comando no empieza explícitamente con "python", lo ensamblamos.
                 if (comando.toLowerCase().endsWith(".py") && !comando.toLowerCase().startsWith("python")) {
                     comando = "python3 -u \"" + comando + "\"";
                 }
 
-                // Delegamos la ejecución a bash para que expanda correctamente las rutas.
                 ProcessBuilder processBuilder = new ProcessBuilder("bash", "-c", comando);
 
-                // Fuerza a Python a escribir los logs al instante sin importar cómo se haya invocado.
                 processBuilder.environment().put("PYTHONUNBUFFERED", "1");
 
                 processBuilder.redirectErrorStream(true);

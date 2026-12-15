@@ -57,6 +57,7 @@ public final class ScriptRuntimeService {
     private final Map<String, RunningProcess> running = new ConcurrentHashMap<>();
     private final Map<String, Integer> lastExitCodes = new ConcurrentHashMap<>();
     private final Map<String, AtomicInteger> consecutiveFailures = new ConcurrentHashMap<>();
+    private final Map<String, ScheduledFuture<?>> pendingRestarts = new ConcurrentHashMap<>();
     private final java.util.Set<String> starting = ConcurrentHashMap.newKeySet();
     private final List<Consumer<ScriptEvent>> listeners = new CopyOnWriteArrayList<>();
     private final LogService logService;
@@ -89,6 +90,10 @@ public final class ScriptRuntimeService {
             return new StartResult(Status.DISABLED, "El script está deshabilitado.");
         }
         String id = script.getId();
+        if (!"RESTART".equals(trigger)) {
+            cancelPendingRestart(id);
+            consecutiveFailures.remove(id);
+        }
         if (running.containsKey(id) || !starting.add(id)) {
             return new StartResult(Status.ALREADY_RUNNING, "El script ya se está ejecutando.");
         }
@@ -107,7 +112,6 @@ public final class ScriptRuntimeService {
             builder.environment().put("OSM_SCRIPT_ID", script.getId());
 
             Process process = builder.start();
-            consecutiveFailures.remove(id);
             processRegistry.add(script.getId(), runId, process.pid(), startedAt.toString());
             RunningProcess runningProcess = new RunningProcess(
                     script, process, logFile, runId, trigger, startedAt);
@@ -145,6 +149,7 @@ public final class ScriptRuntimeService {
     }
 
     public boolean stop(Script script) {
+        cancelPendingRestart(script.getId());
         RunningProcess runningProcess = running.get(script.getId());
         if (runningProcess == null) {
             return false;
@@ -169,8 +174,10 @@ public final class ScriptRuntimeService {
     }
 
     public StartResult restart(Script script, String trigger) {
+        cancelPendingRestart(script.getId());
         RunningProcess runningProcess = running.get(script.getId());
         if (runningProcess != null) {
+            runningProcess.stoppedByUser = true;
             terminate(runningProcess.process);
             waitUntilStopped(script.getId(), 8);
         }
@@ -225,7 +232,11 @@ public final class ScriptRuntimeService {
     }
 
     public void stopAll() {
+        cancelAllPendingRestarts();
         List<RunningProcess> processes = List.copyOf(running.values());
+        for (RunningProcess process : processes) {
+            process.stoppedByUser = true;
+        }
         if (processes.isEmpty()) {
             return;
         }
@@ -239,6 +250,7 @@ public final class ScriptRuntimeService {
         } catch (RuntimeException e) {
             LOG.log(Level.WARNING, "Algunos procesos no terminaron a tiempo", e);
         }
+        waitForRunningToFinish(5);
     }
 
     public void cleanupOrphans() {
@@ -350,7 +362,40 @@ public final class ScriptRuntimeService {
             return;
         }
         LOG.warning(() -> "Reintentando " + script.getTitulo() + " (fallo " + failures + "/3)");
-        TIMEOUTS.schedule(() -> start(script, "RESTART"), 3, TimeUnit.SECONDS);
+        String scriptId = script.getId();
+        ScheduledFuture<?> future = TIMEOUTS.schedule(() -> {
+            pendingRestarts.remove(scriptId);
+            if (!script.isRestartOnFailure() || !script.isHabilitado()) {
+                consecutiveFailures.remove(scriptId);
+                return;
+            }
+            start(script, "RESTART");
+        }, 3, TimeUnit.SECONDS);
+        pendingRestarts.put(scriptId, future);
+    }
+
+    private void cancelPendingRestart(String scriptId) {
+        ScheduledFuture<?> future = pendingRestarts.remove(scriptId);
+        if (future != null) {
+            future.cancel(false);
+        }
+    }
+
+    private void cancelAllPendingRestarts() {
+        pendingRestarts.values().forEach(future -> future.cancel(false));
+        pendingRestarts.clear();
+    }
+
+    private void waitForRunningToFinish(long seconds) {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds);
+        while (!running.isEmpty() && System.nanoTime() < deadline) {
+            try {
+                Thread.sleep(25);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
     }
 
     private void terminate(Process process) {

@@ -138,6 +138,7 @@ class ScriptRuntimeServiceTest {
         second.cleanupOrphans();
 
         await(() -> ProcessHandle.of(pid).map(handle -> !handle.isAlive()).orElse(true), Duration.ofSeconds(8));
+        first.stopAll();
     }
 
     @Test

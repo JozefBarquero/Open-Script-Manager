@@ -1,0 +1,261 @@
+/* Variables Globales */
+.root, .dialog-pane {
+    -primary-color: #007aff;
+    -success-color: #34c759;
+    -danger-color: #ff3b30;
+    -bg-color: #f4f5f7;
+    -surface-color: #ffffff;
+    -text-primary: #333333;
+    -text-secondary: #666666;
+    -border-color: #e0e0e0;
+    -hover-bg: #e9ecef;
+    -fx-background-color: -bg-color;
+    -fx-font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Variables para el Tema Oscuro */
+.root.dark-mode, .dark-mode .dialog-pane, .dialog-pane.dark-mode {
+    -bg-color: #121212;
+    -surface-color: #1e1e1e;
+    -text-primary: #e0e0e0;
+    -text-secondary: #a0a0a0;
+    -border-color: #333333;
+    -hover-bg: #2c2c2c;
+}
+
+/* Layout General */
+
+.danger-title {
+    -fx-text-fill: -danger-color;
+    -fx-font-weight: bold;
+}
+
+.label, .check-box, .radio-button {
+    -fx-text-fill: -text-primary;
+}
+
+.status-text, .text-secondary {
+    -fx-text-fill: -text-secondary;
+}
+
+.info-box {
+    -fx-background-color: -surface-color;
+    -fx-background-radius: 8;
+    -fx-padding: 10;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.toolbar {
+    -fx-background-color: -surface-color;
+    -fx-border-color: -border-color;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 15 10 15;
+}
+
+.sidebar {
+    -fx-background-color: -surface-color;
+    -fx-border-color: -border-color;
+    -fx-border-width: 0 1 0 0;
+}
+
+.status-bar {
+    -fx-background-color: -surface-color;
+    -fx-border-color: -border-color;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 5 15 5 15;
+}
+
+.status-text {
+    -fx-text-fill: -text-secondary;
+}
+
+.main-scroll {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+}
+.main-scroll .viewport {
+    -fx-background-color: transparent;
+}
+.sidebar-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-padding: 0;
+}
+.sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.settings-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-padding: 0;
+}
+.settings-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.main-content {
+    -fx-padding: 25;
+}
+
+/* Diálogos: el ScrollPane no debe tapar el fondo del tema */
+.dialog-pane {
+    -fx-background-color: -surface-color;
+}
+.dialog-pane .scroll-pane,
+.dialog-pane .scroll-pane > .viewport,
+.dialog-pane .scroll-pane .corner {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.dialog-pane .header-panel,
+.dialog-pane .button-bar,
+.dialog-pane .button-bar .container {
+    -fx-background-color: -surface-color;
+}
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -text-primary;
+}
+
+/* Textos y Etiquetas */
+.section-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: -text-primary;
+}
+
+.label-standard {
+    -fx-text-fill: -text-primary;
+}
+
+/* Campos de Texto */
+.search-bar, .text-field {
+    -fx-background-color: -bg-color;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-secondary;
+    -fx-control-inner-background: -bg-color;
+    -fx-highlight-fill: -primary-color;
+    -fx-highlight-text-fill: white;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-padding: 5 10;
+}
+
+.text-area {
+    -fx-control-inner-background: -surface-color;
+    -fx-text-fill: -text-primary;
+    -fx-prompt-text-fill: -text-secondary;
+}
+.text-area .content {
+    -fx-background-color: -surface-color;
+}
+
+.list-view {
+    -fx-background-color: -surface-color;
+    -fx-control-inner-background: -surface-color;
+    -fx-border-color: -border-color;
+}
+.list-view .viewport {
+    -fx-background-color: -surface-color;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-primary;
+}
+.list-cell:filled:hover {
+    -fx-background-color: -hover-bg;
+}
+.list-cell:filled:selected {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+}
+
+/* Botones */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+.btn-success {
+    -fx-background-color: -success-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.btn-success:hover { -fx-background-color: #28a745; }
+
+.btn-primary {
+    -fx-background-color: -primary-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-danger {
+    -fx-background-color: -danger-color;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: -border-color;
+    -fx-text-fill: -text-primary;
+}
+.btn-secondary:hover { -fx-background-color: -hover-bg; }
+
+.btn-icon {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -text-primary;
+    -fx-padding: 8 10;
+    -fx-alignment: BASELINE_LEFT;
+}
+.menu-button:hover {
+    -fx-background-color: -hover-bg;
+}
+.menu-button-active {
+    -fx-background-color: -hover-bg;
+    -fx-font-weight: bold;
+    -fx-border-color: -primary-color;
+    -fx-border-width: 0 0 0 3;
+}
+
+/* Tarjeta de Script */
+.script-card {
+    -fx-background-color: -surface-color;
+    -fx-border-color: -border-color;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);
+}
+.script-card-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-text-fill: -text-primary;
+}
+.script-card-desc {
+    -fx-text-fill: -text-secondary;
+}
+
+/* Diálogo de Edición */
+.dialog-pane {
+    -fx-background-color: -surface-color;
+}
+.dialog-pane .label {
+    -fx-text-fill: -text-primary;
+}
+.danger-zone {
+    -fx-border-color: -danger-color;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-background-color: rgba(255, 59, 48, 0.05);
+}

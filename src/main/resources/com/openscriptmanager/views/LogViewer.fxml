@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="520.0" prefWidth="760.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.openscriptmanager.controllers.LogViewerController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+
+    <Label fx:id="lblTitle" styleClass="section-title" />
+    <TextArea fx:id="txtLog" editable="false" style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 12px;" VBox.vgrow="ALWAYS" wrapText="false" />
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Button onAction="#refrescar" styleClass="btn-secondary" text="%log.refresh" />
+        <Button onAction="#abrirTerminal" styleClass="btn-secondary" text="%log.terminal" />
+        <Button fx:id="btnCopiar" onAction="#copiarLogs" styleClass="btn-secondary" text="%log.copy" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#cerrar" styleClass="btn-secondary" text="%log.close" />
+    </HBox>
+</VBox>

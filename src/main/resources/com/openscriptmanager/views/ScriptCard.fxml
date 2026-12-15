@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<?import javafx.scene.shape.SVGPath?>
+<VBox alignment="TOP_CENTER" minHeight="240.0" prefWidth="400.0" spacing="12" styleClass="script-card" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.openscriptmanager.controllers.ScriptCardController">
+    <padding>
+        <Insets bottom="14" left="14" right="14" top="14" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <SVGPath fx:id="svgIcono" fill="#555555" managed="false" visible="false" />
+
+
+        <Label fx:id="lblTitulo" maxWidth="1.7976931348623157E308" styleClass="script-card-title" HBox.hgrow="ALWAYS">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font></Label>
+        <Pane HBox.hgrow="ALWAYS" />
+        <Button fx:id="btnFav" accessibleText="%card.accessible.fav" minHeight="28" minWidth="28" onAction="#toggleFavorito" styleClass="btn-icon">
+         <graphic>
+            <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/star.png" />
+               </image>
+            </ImageView>
+         </graphic>
+        </Button>
+    </HBox>
+
+    <Separator />
+
+    <Label fx:id="lblDesc" maxWidth="1.7976931348623157E308" minHeight="30.0" styleClass="script-card-desc" wrapText="true" />
+
+    <Region VBox.vgrow="ALWAYS" />
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label fx:id="lblEstadoActual" styleClass="label-standard" text="%card.off" />
+        <Pane HBox.hgrow="ALWAYS" />
+        <Circle fx:id="circuloEstado" fill="#ff3b30" radius="5.5" />
+    </HBox>
+
+          <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="8">
+        <Button fx:id="btnTerminal" accessibleText="%card.accessible.logs" maxWidth="1.7976931348623157E308" onAction="#abrirLogs" prefHeight="28.0" prefWidth="50.0" styleClass="btn-secondary" text="%card.logs" HBox.hgrow="ALWAYS">
+         <graphic>
+            <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/terminal.png" />
+               </image>
+            </ImageView>
+         </graphic>
+      </Button>
+        <Button fx:id="btnEditar" accessibleText="%card.accessible.edit" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#editarScript" styleClass="btn-secondary" text="%card.edit" HBox.hgrow="ALWAYS" />
+    </HBox>
+   <HBox alignment="CENTER" layoutX="24.0" layoutY="205.0" maxWidth="1.7976931348623157E308" spacing="8">
+      <children>
+           <Button fx:id="btnAccion" accessibleText="%card.accessible.start" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onAction="#toggleEjecucion" prefHeight="28.0" prefWidth="284.0" styleClass="btn-primary" text="%card.start">
+            <graphic>
+               <ImageView fx:id="imgPlayStop" blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                  <image>
+                     <Image url="@../images/play_arrow.png" />
+                  </image>
+               </ImageView>
+            </graphic>
+         </Button>
+      </children>
+   </HBox>
+</VBox>

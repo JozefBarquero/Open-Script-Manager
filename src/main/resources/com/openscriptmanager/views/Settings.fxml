@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="560.0" prefWidth="440.0" styleClass="settings-scroll" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.openscriptmanager.controllers.SettingsController">
+    <VBox spacing="15" styleClass="script-card">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+        </padding>
+
+        <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="%settings.title" />
+        <Label minHeight="-Infinity" style="-fx-font-size: 11px;" styleClass="text-secondary" text="%settings.trayDisabled" wrapText="true" />
+        <CheckBox fx:id="chkMinimizarBandeja" disable="true" text="%settings.tray" />
+        <CheckBox fx:id="chkNotificaciones" text="%settings.notifications" />
+
+        <Separator />
+
+        <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="%settings.iconsTitle" />
+        <CheckBox fx:id="chkUsarSimpleIcons" text="%settings.simpleIcons" />
+
+        <Label minHeight="-Infinity" style="-fx-font-size: 11px;" styleClass="text-secondary" text="%settings.iconsDesc" wrapText="true" />
+
+        <Hyperlink onAction="#abrirDisclaimer" style="-fx-font-size: 11px;" text="%settings.terms" />
+
+        <Separator />
+
+        <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="%settings.apiTitle" />
+        <CheckBox fx:id="chkApiEnabled" text="%settings.apiEnable" />
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Label styleClass="label-standard" text="%settings.apiPort" />
+            <TextField fx:id="txtApiPort" prefWidth="90.0" styleClass="text-field" />
+            <Button onAction="#copiarUrlApi" styleClass="btn-secondary" text="%settings.apiCopyUrl" />
+        </HBox>
+        <Label fx:id="lblApiUrl" minHeight="-Infinity" style="-fx-font-size: 11px;" styleClass="text-secondary" wrapText="true" />
+        <Button onAction="#generarTokenApi" styleClass="btn-secondary" text="%settings.apiGenerateToken" />
+        <Label fx:id="lblApiToken" minHeight="-Infinity" style="-fx-font-size: 11px;" styleClass="text-secondary" wrapText="true" text="%settings.apiTokenHint" />
+        <Label fx:id="lblApiStatus" minHeight="-Infinity" style="-fx-font-size: 11px;" styleClass="text-secondary" wrapText="true" />
+
+        <Separator />
+
+        <Label style="-fx-font-weight: bold; -fx-font-size: 15px;" text="%settings.backupTitle" />
+        <HBox alignment="CENTER_LEFT" spacing="8">
+            <Button onAction="#exportarCopia" styleClass="btn-secondary" text="%settings.backupExport" />
+            <Button onAction="#importarCopia" styleClass="btn-secondary" text="%settings.backupImport" />
+        </HBox>
+
+        <Button maxWidth="Infinity" onAction="#borrarCache" styleClass="btn-secondary" text="%settings.clearCache" />
+    </VBox>
+</ScrollPane>

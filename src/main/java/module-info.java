@@ -1,20 +1,18 @@
-module com.open.ScriptManager {
+module com.openscriptmanager {
     requires javafx.controls;
     requires javafx.fxml;
-    requires javafx.web;
 
-    requires org.controlsfx.controls;
-    requires com.dlsc.formsfx;
-    requires net.synedra.validatorfx;
-    requires org.kordamp.ikonli.javafx;
-    requires org.kordamp.bootstrapfx.core;
-    requires eu.hansolo.tilesfx;
-    requires java.desktop;
+    requires com.fasterxml.jackson.databind;
 
-    exports com.open.ScriptManager.controllers;
+    requires java.logging;
+    requires java.net.http;
+    requires jdk.httpserver;
 
-    opens com.open.ScriptManager to javafx.fxml;
-    opens com.open.ScriptManager.controllers to javafx.fxml;
+    exports com.openscriptmanager;
 
-    exports com.open.ScriptManager;
+    opens com.openscriptmanager to javafx.fxml;
+    opens com.openscriptmanager.controllers to javafx.fxml;
+    opens com.openscriptmanager.persistence to com.fasterxml.jackson.databind;
+    opens com.openscriptmanager.config to com.fasterxml.jackson.databind;
+    opens com.openscriptmanager.runtime to com.fasterxml.jackson.databind;
 }

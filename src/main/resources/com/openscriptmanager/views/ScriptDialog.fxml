@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="800.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.openscriptmanager.controllers.ScriptDialogController">
+    <padding>
+        <Insets bottom="16" left="16" right="16" top="16" />
+    </padding>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+        </columnConstraints>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label styleClass="section-title" text="%dialog.label.name" />
+            <TextField fx:id="txtTitulo" maxWidth="Infinity" promptText="%dialog.name" styleClass="text-field" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label styleClass="section-title" text="%dialog.label.source" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Button onAction="#seleccionarArchivo" styleClass="btn-secondary" text="%dialog.upload">
+                    <graphic>
+                        <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../images/upload.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Label fx:id="lblArchivo" minHeight="-Infinity" styleClass="label-standard" text="%dialog.noFile" wrapText="true" HBox.hgrow="ALWAYS" />
+            </HBox>
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+            <Label styleClass="section-title" text="%dialog.label.description" />
+            <TextArea fx:id="txtDesc" prefRowCount="2" promptText="%dialog.description" styleClass="text-area" wrapText="true" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <Label styleClass="section-title" text="%dialog.label.timeout" />
+            <TextField fx:id="txtTimeout" maxWidth="Infinity" promptText="%dialog.timeoutHint" styleClass="text-field" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <Label styleClass="section-title" text="%dialog.label.schedule" />
+            <TextField fx:id="txtSchedule" maxWidth="Infinity" promptText="%dialog.scheduleHint" styleClass="text-field" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+            <Label styleClass="section-title" text="%dialog.label.workdir" />
+            <TextField fx:id="txtWorkingDir" maxWidth="Infinity" promptText="%dialog.workdir" styleClass="text-field" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4">
+            <Label styleClass="section-title" text="%dialog.label.arguments" />
+            <TextField fx:id="txtArgumentos" maxWidth="Infinity" promptText="%dialog.arguments" styleClass="text-field" />
+        </VBox>
+
+        <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="5">
+            <Label styleClass="section-title" text="%dialog.label.env" />
+            <TextArea fx:id="txtEnv" prefRowCount="2" promptText="%dialog.env" styleClass="text-area" wrapText="false" />
+        </VBox>
+    </GridPane>
+
+    <CheckBox fx:id="chkAutoInicio" styleClass="label-standard" text="%dialog.autostart" />
+    <CheckBox fx:id="chkRestart" styleClass="label-standard" text="%dialog.restart" />
+
+    <Separator />
+
+    <Label styleClass="section-title" text="%dialog.tagsSection">
+        <graphic>
+            <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../images/label.png" />
+                </image>
+            </ImageView>
+        </graphic>
+    </Label>
+    <FlowPane fx:id="boxEtiquetas" hgap="8" vgap="8" />
+    <HBox spacing="5">
+        <TextField fx:id="txtNuevaEtiqueta" promptText="%dialog.newTag" styleClass="text-field" HBox.hgrow="ALWAYS" />
+        <Button onAction="#agregarEtiqueta" styleClass="btn-secondary" text="+" />
+    </HBox>
+
+    <VBox fx:id="boxIconos" spacing="8" managed="false" visible="false">
+        <Separator />
+        <Label styleClass="section-title" text="%dialog.icon" />
+        <TextField fx:id="txtBuscarIcono" promptText="%dialog.iconSearch" styleClass="text-field" />
+        <ListView fx:id="listaResultadosIconos" prefHeight="90" />
+        <Label fx:id="lblIconoSeleccionado" minHeight="-Infinity" text="%dialog.iconNone" style="-fx-text-fill: green;" wrapText="true" />
+    </VBox>
+
+    <VBox fx:id="boxExportar" managed="false" spacing="8" visible="false">
+        <Separator />
+        <Label styleClass="section-title" text="%dialog.export" />
+        <Button onAction="#exportarScript" styleClass="btn-secondary" text="%dialog.exportCopy">
+            <graphic>
+                <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/file_save.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+    </VBox>
+
+    <VBox fx:id="dangerZone" managed="false" spacing="10" styleClass="danger-zone" visible="false">
+        <Label styleClass="danger-title" text="%dialog.danger">
+            <graphic>
+                <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/warning.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Label>
+        <Label minHeight="-Infinity" styleClass="label-standard" text="%dialog.dangerDesc" wrapText="true" />
+        <Button onAction="#eliminarScript" styleClass="btn-danger" text="%dialog.delete">
+            <graphic>
+                <ImageView blendMode="EXCLUSION" cache="true" cacheHint="QUALITY" fitHeight="18.0" fitWidth="18.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/delete.png" />
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+    </VBox>
+</VBox>

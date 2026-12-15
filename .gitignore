@@ -22,3 +22,20 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Local AI agent skills (installed by OpenCode autoskills)
+.agents/
+skills-lock.json
+
+# Build output
+target/
+dependency-reduced-pom.xml
+output/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local application data
+*.log

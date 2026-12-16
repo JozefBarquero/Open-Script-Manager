@@ -39,12 +39,14 @@ Con una interfaz moderna e intuitiva construida en **JavaFX**, te permite centra
 
 - **JDK 25** (probado con Temurin 25.0.5.1).
 - El proyecto incluye Maven Wrapper; no hace falta instalar Maven.
+- Para generar el `.deb` en Debian 13: `sudo apt install openjdk-25-jdk fakeroot binutils` (el launcher nativo queda enlazado contra las librerías del sistema, así que el paquete debe compilarse en la misma versión de Debian donde se va a instalar).
 
 ```bash
 export JAVA_HOME=/ruta/al/jdk-25
-./mvnw javafx:run      # ejecutar en desarrollo
-./mvnw verify          # compilar y ejecutar tests
-./build-for-Debian.sh  # generar el paquete .deb
+./mvnw javafx:run                 # ejecutar en desarrollo
+./mvnw verify                     # compilar y ejecutar tests
+./build-for-Debian.sh             # generar el paquete .deb en output/
+./scripts/test-deb-debian.sh      # instalar y arrancar el .deb en Debian 13 limpio (requiere Docker)
 ```
 
 Los datos se guardan siguiendo XDG:
